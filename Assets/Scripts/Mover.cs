@@ -1,7 +1,8 @@
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public class Mover : MonoBehaviour
 {
+    [SerializeField] private Vector3 direction = Vector3.up;
     [SerializeField] private float speed = 12f;
     [SerializeField] private float lifetime = 2f;
 
@@ -12,7 +13,6 @@ public class Bullet : MonoBehaviour
 
     void Update()
     {
-        // Monter à chaque image
-        transform.position += Vector3.up * speed * Time.deltaTime;   // (2)
+        transform.position += direction * speed * Time.deltaTime;
     }
 }
