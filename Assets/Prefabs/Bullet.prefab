@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: -5767095886092594438}
   - component: {fileID: -4428407011123417706}
   - component: {fileID: 3008775589022499094}
-  - component: {fileID: 8781541618605567286}
-  m_Layer: 0
+  - component: {fileID: 3337015978870528489}
+  - component: {fileID: -8037790741547116102}
+  m_Layer: 8
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,8 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   direction: {x: 0, y: 1, z: 0}
   speed: 12
-  lifetime: 2
---- !u!114 &8781541618605567286
+--- !u!114 &3337015978870528489
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -182,7 +182,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 440120177803747266}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea8e1e788ac5594489461d40d123d40b, type: 3}
+  m_Script: {fileID: 11500000, guid: 816c1c01a547c7b4c9cf8e405f2dbafe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  targetTag: Enemy
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
+  lifetime: 2
+--- !u!114 &-8037790741547116102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440120177803747266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328ec7ed2ea49e544b5e0fc1296200ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
+  damage: 1

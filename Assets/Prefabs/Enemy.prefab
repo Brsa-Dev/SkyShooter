@@ -10,12 +10,14 @@ GameObject:
   m_Component:
   - component: {fileID: 7959538297130524736}
   - component: {fileID: 7585795478530644150}
-  - component: {fileID: 2706148226470811816}
   - component: {fileID: 1001771422298903088}
-  - component: {fileID: -4365150245122359414}
-  m_Layer: 0
+  - component: {fileID: 2706148226470811816}
+  - component: {fileID: -4277752029131169855}
+  - component: {fileID: 1272015741442090023}
+  - component: {fileID: -1128655800923388026}
+  m_Layer: 7
   m_Name: Enemy
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -94,21 +96,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &2706148226470811816
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7272389665121211254}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd55d771a1fd5e8498588dd7c821a826, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mover
-  direction: {x: 0, y: -1, z: 0}
-  speed: 3
-  lifetime: 6
 --- !u!61 &1001771422298903088
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -155,7 +142,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &-4365150245122359414
+--- !u!114 &2706148226470811816
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -164,7 +151,47 @@ MonoBehaviour:
   m_GameObject: {fileID: 7272389665121211254}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea8e1e788ac5594489461d40d123d40b, type: 3}
+  m_Script: {fileID: 11500000, guid: dd55d771a1fd5e8498588dd7c821a826, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DestroyOnContact
-  targetTag: Player
+  m_EditorClassIdentifier: Assembly-CSharp::Mover
+  direction: {x: 0, y: -1, z: 0}
+  speed: 3
+--- !u!114 &-4277752029131169855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7272389665121211254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816c1c01a547c7b4c9cf8e405f2dbafe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyAfterTime
+  lifetime: 6
+--- !u!114 &1272015741442090023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7272389665121211254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4159164d7a0d85499986fe166ae3f8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 1
+--- !u!114 &-1128655800923388026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7272389665121211254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 328ec7ed2ea49e544b5e0fc1296200ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
+  damage: 1
