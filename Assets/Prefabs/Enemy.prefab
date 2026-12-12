@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 1
+  scoreValue: 10
 --- !u!114 &-1128655800923388026
 MonoBehaviour:
   m_ObjectHideFlags: 0

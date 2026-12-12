@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 1;
+    [SerializeField] private int scoreValue = 0;
+    [SerializeField] private UnityEvent onDeath;
     private int currentHealth;
 
     void Start()
@@ -24,7 +27,13 @@ public class Health : MonoBehaviour
 
     private void Die()
     {
+        if (scoreValue > 0)
+        {
+            GameManager.Instance.AddScore(scoreValue);   // (4)
+        }
+
+        onDeath.Invoke();   // == notify()
+
         Destroy(gameObject);
-        // Plus tard : explosion, score, Game Over...
     }
 }
