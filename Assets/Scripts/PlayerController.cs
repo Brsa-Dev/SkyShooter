@@ -6,7 +6,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 6f;
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private float fireRate = 0.2f;
-    [SerializeField] private float padding = 0.5f;
+    [SerializeField] private float padding = 0.5f; 
+    [SerializeField] private AudioClip shootSound;
+    private AudioSource audioSource;
 
     private float nextFireTime = 0f;
     private Vector2 minBounds;
@@ -17,6 +19,8 @@ public class PlayerController : MonoBehaviour
         Camera cam = Camera.main;
         minBounds = cam.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));   // (1)
         maxBounds = cam.ViewportToWorldPoint(new Vector3(1f, 1f, 0f));   // (2)
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -60,6 +64,7 @@ public class PlayerController : MonoBehaviour
         if (kb.spaceKey.isPressed && Time.time >= nextFireTime)
         {
             Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            audioSource.PlayOneShot(shootSound);
             nextFireTime = Time.time + fireRate;
         }
     }
