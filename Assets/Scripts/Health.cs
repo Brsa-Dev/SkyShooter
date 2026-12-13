@@ -6,18 +6,20 @@ public class Health : MonoBehaviour
     [SerializeField] private int maxHealth = 1;
     [SerializeField] private int scoreValue = 0;
     [SerializeField] private UnityEvent onDeath;
+    [SerializeField] private UnityEvent<int, int> onHealthChanged;
     private int currentHealth;
 
     void Start()
     {
         currentHealth = maxHealth;
+        onHealthChanged.Invoke(currentHealth, maxHealth);
     }
 
     // Appelée par D'AUTRES scripts : elle doit être visible de l'extérieur
     public void TakeDamage(int amount)   // (1)
     {
         currentHealth -= amount;   // (2)
-        Debug.Log(name + " : " + currentHealth + "/" + maxHealth + " PV");
+        onHealthChanged.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {

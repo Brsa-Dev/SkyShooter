@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour
 {
     // Singleton : accessible partout via GameManager.Instance
     public static GameManager Instance { get; private set; }
+    [SerializeField] private TMP_Text highScoreText;
+    private const string HighScoreKey = "HighScore";
 
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private GameObject gameOverPanel;
@@ -35,8 +37,22 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        // 1. Lire le record actuel (0 s'il n'existe pas encore)
+        int best = PlayerPrefs.GetInt(HighScoreKey, 0);
+
+        // 2. Nouveau record ?
+        if (score > best)
+        {
+            best = score;
+            PlayerPrefs.SetInt(HighScoreKey, best);
+            PlayerPrefs.Save();
+        }
+
+        // 3. Afficher
+        highScoreText.text = "Meilleur score : " + best;
+
         gameOverPanel.SetActive(true);
-        Time.timeScale = 0f;                // fige le jeu
+        Time.timeScale = 0f;
     }
 
     public void Restart()
